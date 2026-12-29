@@ -47,28 +47,38 @@ export default function PartnerProfilePage() {
 
       <main className="page-main page-main--with-nav">
         {/* Partner Identity Card (matches Stitch 16 — fictional masked details only, NO Aadhaar/PAN) */}
-        <section className="card" style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-          <img
-            src={partnerAvatar}
-            alt={`${state.partner.displayName} avatar`}
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: '999px',
-              objectFit: 'cover',
-              border: '1px solid var(--color-border)',
-              flexShrink: 0,
-            }}
-          />
-          <div className="col" style={{ gap: 2, minWidth: 0 }}>
-            <h2 style={{ fontSize: 19, fontWeight: 700 }}>{state.partner.displayName}</h2>
-            <span className="text-secondary" style={{ fontSize: 13 }}>
-              Partner ID: {state.partner.partnerCode} (Demo)
-            </span>
-            <span className="text-secondary tabular-nums" style={{ fontSize: 13 }}>
-              {state.partner.phoneMasked}
-            </span>
+        <section className="card" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div className="row" style={{ gap: 14, minWidth: 0 }}>
+            <img
+              src={state.partner.avatarDataUrl || partnerAvatar}
+              alt={`${state.partner.displayName} avatar`}
+              style={{
+                width: 64,
+                height: 64,
+                borderRadius: '999px',
+                objectFit: 'cover',
+                border: '1px solid var(--color-border)',
+                flexShrink: 0,
+              }}
+            />
+            <div className="col" style={{ gap: 2, minWidth: 0 }}>
+              <h2 style={{ fontSize: 19, fontWeight: 700 }}>{state.partner.displayName}</h2>
+              <span className="text-secondary" style={{ fontSize: 13 }}>
+                Partner ID: {state.partner.partnerCode} (Demo)
+              </span>
+              <span className="text-secondary tabular-nums" style={{ fontSize: 13 }}>
+                {state.partner.phoneMasked}
+              </span>
+            </div>
           </div>
+          <button
+            type="button"
+            className="btn--pill"
+            style={{ color: 'var(--color-primary)', flexShrink: 0 }}
+            onClick={() => navigate('/onboarding')}
+          >
+            Edit
+          </button>
         </section>
 
         {/* Vehicle Card */}

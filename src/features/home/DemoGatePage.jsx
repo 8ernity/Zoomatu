@@ -1,9 +1,11 @@
 import React from 'react';
-import { Bike, ShieldCheck, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Bike, ShieldCheck, ArrowRight, UserPlus } from 'lucide-react';
 import { useAppState } from '../../app/providers/AppStateContext.jsx';
 import partnerAvatar from '../../assets/partner-avatar.png';
 
 export default function DemoGatePage() {
+  const navigate = useNavigate();
   const { state, enterDemoSession } = useAppState();
 
   return (
@@ -32,7 +34,7 @@ export default function DemoGatePage() {
       <section className="card" style={{ gap: 14 }}>
         <div className="row" style={{ gap: 12 }}>
           <img
-            src={partnerAvatar}
+            src={state.partner.avatarDataUrl || partnerAvatar}
             alt="Sample partner avatar"
             style={{
               width: 50,
@@ -57,6 +59,15 @@ export default function DemoGatePage() {
         >
           <span>Continue as Demo Partner</span>
           <ArrowRight size={18} aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          className="btn btn--secondary btn--full"
+          onClick={() => navigate('/onboarding')}
+        >
+          <UserPlus size={18} aria-hidden="true" />
+          <span>Set Up My Profile (First Time)</span>
         </button>
 
         <div className="row" style={{ gap: 8, alignItems: 'flex-start' }}>

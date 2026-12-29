@@ -56,7 +56,7 @@ export default function PartnerHomePage() {
         <div className="app-header__row">
           <div className="app-header__left">
             <img
-              src={partnerAvatar}
+              src={state.partner.avatarDataUrl || partnerAvatar}
               alt={`${state.partner.displayName} profile photo`}
               style={{
                 width: 44,

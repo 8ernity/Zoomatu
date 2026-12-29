@@ -280,6 +280,21 @@ function appReducer(state, action) {
       };
     }
 
+    case 'UPDATE_PARTNER_PROFILE': {
+      return {
+        ...state,
+        isAuthenticatedDemo: true,
+        partner: {
+          ...state.partner,
+          ...action.profile,
+          vehicle: action.profile.vehicle
+            ? { ...state.partner.vehicle, ...action.profile.vehicle }
+            : state.partner.vehicle,
+          onboardingCompleted: true,
+        },
+      };
+    }
+
     case 'RESET_DEMO': {
       return action.seedState;
     }
@@ -563,6 +578,14 @@ export function AppStateProvider({ children, initialState = null }) {
     showToast('Welcome back, Sourav (Demo Mode)', 'success');
   }, [showToast]);
 
+  const updatePartnerProfile = useCallback(
+    (profile) => {
+      dispatch({ type: 'UPDATE_PARTNER_PROFILE', profile });
+      showToast(`Profile saved for ${profile.firstName || profile.displayName}!`, 'success');
+    },
+    [showToast]
+  );
+
   const markAchievementsShown = useCallback((ids) => {
     if (!Array.isArray(ids) || !ids.length) return;
     dispatch({ type: 'MARK_ACHIEVEMENTS_SHOWN', ids });
@@ -613,6 +636,7 @@ export function AppStateProvider({ children, initialState = null }) {
       sendSupportMessage,
       resetDemo,
       enterDemoSession,
+      updatePartnerProfile,
       markAchievementsShown,
     }),
     [
@@ -643,6 +667,7 @@ export function AppStateProvider({ children, initialState = null }) {
       sendSupportMessage,
       resetDemo,
       enterDemoSession,
+      updatePartnerProfile,
       markAchievementsShown,
     ]
   );

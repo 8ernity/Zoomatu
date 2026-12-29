@@ -6,6 +6,7 @@ import ToastContainer from '../components/feedback/ToastContainer.jsx';
 
 import PartnerHomePage from '../features/home/PartnerHomePage.jsx';
 import DemoGatePage from '../features/home/DemoGatePage.jsx';
+import OnboardingPage from '../features/onboarding/OnboardingPage.jsx';
 import MyOrdersPage from '../features/orders/MyOrdersPage.jsx';
 import EarningsOverviewPage from '../features/earnings/EarningsOverviewPage.jsx';
 import PayoutsLedgerPage from '../features/earnings/PayoutsLedgerPage.jsx';
@@ -36,13 +37,19 @@ function AppRoutes() {
   const { state } = useAppState();
 
   if (!state.isAuthenticatedDemo) {
-    return <DemoGatePage />;
+    return (
+      <Routes>
+        <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route path="*" element={<DemoGatePage />} />
+      </Routes>
+    );
   }
 
   return (
     <Suspense fallback={<RouteLoader />}>
       <Routes>
         <Route path="/" element={<PartnerHomePage />} />
+        <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/home" element={<Navigate to="/" replace />} />
         <Route path="/orders" element={<MyOrdersPage />} />
         <Route path="/orders/offer/:offerId" element={<NewDeliveryOfferPage />} />
