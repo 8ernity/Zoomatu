@@ -1,0 +1,73 @@
+/**
+ * Canonical domain constants and status enumerations.
+ */
+
+export const AVAILABILITY = Object.freeze({
+  OFFLINE: 'OFFLINE',
+  ONLINE: 'ONLINE',
+});
+
+export const OFFER_STATUS = Object.freeze({
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  EXPIRED: 'EXPIRED',
+});
+
+export const ORDER_STATUS = Object.freeze({
+  HEADING_TO_PICKUP: 'HEADING_TO_PICKUP',
+  ARRIVED_AT_PICKUP: 'ARRIVED_AT_PICKUP',
+  PICKED_UP: 'PICKED_UP',
+  HEADING_TO_DROPOFF: 'HEADING_TO_DROPOFF',
+  ARRIVED_AT_DROPOFF: 'ARRIVED_AT_DROPOFF',
+  DELIVERED: 'DELIVERED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED',
+});
+
+export const ACTIVE_ORDER_STATUSES = new Set([
+  ORDER_STATUS.HEADING_TO_PICKUP,
+  ORDER_STATUS.ARRIVED_AT_PICKUP,
+  ORDER_STATUS.PICKED_UP,
+  ORDER_STATUS.HEADING_TO_DROPOFF,
+  ORDER_STATUS.ARRIVED_AT_DROPOFF,
+]);
+
+export const ORDER_STATUS_LABEL = Object.freeze({
+  [ORDER_STATUS.HEADING_TO_PICKUP]: 'Heading to Pickup',
+  [ORDER_STATUS.ARRIVED_AT_PICKUP]: 'Arrived at Pickup',
+  [ORDER_STATUS.PICKED_UP]: 'Picked Up',
+  [ORDER_STATUS.HEADING_TO_DROPOFF]: 'Heading to Customer',
+  [ORDER_STATUS.ARRIVED_AT_DROPOFF]: 'At Drop-off',
+  [ORDER_STATUS.DELIVERED]: 'Delivered',
+  [ORDER_STATUS.CANCELLED]: 'Cancelled',
+  [ORDER_STATUS.EXPIRED]: 'Expired',
+});
+
+export const LEDGER_TYPE = Object.freeze({
+  ORDER_EARNING: 'ORDER_EARNING',
+  INCENTIVE: 'INCENTIVE',
+  PEAK_BONUS: 'PEAK_BONUS',
+  TIP: 'TIP',
+  ADJUSTMENT: 'ADJUSTMENT',
+});
+
+export const LEDGER_STATUS = Object.freeze({
+  EARNED: 'EARNED',
+  PENDING_SETTLEMENT: 'PENDING_SETTLEMENT',
+  SETTLED: 'SETTLED',
+});
+
+export const INCENTIVE_TYPE = Object.freeze({
+  GBO: 'GBO',
+  EBO: 'EBO',
+  DI: 'DI',
+  WEEKLY_SPECIAL: 'WEEKLY_SPECIAL',
+});
+
+export const DEMO_TODAY_KEY = '2026-12-28';
+export const DEMO_WEEK_START_KEY = '2026-12-22';
+export const DEMO_WEEK_END_KEY = '2026-12-28';
+export const DEMO_MONTH_PREFIX = '2026-12';
+export const DEMO_STORAGE_KEY = 'zoomatu_demo_state_v1';
+export const DEMO_SCHEMA_VERSION = 1;
